@@ -72,9 +72,11 @@ h1{font-size:clamp(3.6rem,8vw,7rem);line-height:.9;text-align:center;color:#6b34
 </div>
 </div>
 <div class="music">
-<button class="play" id="musicButton" aria-label="Abrir música" type="button">▶</button>
+<button class="play" id="musicButton" aria-label="Tocar música" type="button">▶</button>
 <div class="music-copy"><strong>Adrenalina — Luan Santana <span class="heart">♡</span></strong></div>
-<a href="https://www.youtube.com/watch?v=Q6il-RnaZuU" target="_blank" rel="noopener">Abrir ↗</a>
+<audio id="music" preload="metadata">
+<source src="./Luan%20Santana%20-%20Adrenalina%20(Ao%20Vivo%20No%20Rio%20-%20V%C3%ADdeo%20Oficial)%20-%20Luan%20Santana.mp3" type="audio/mpeg">
+</audio>
 </div>
 <div class="photos-title">Nossos momentos <span class="heart">♡</span></div>
 <div class="gallery">
@@ -97,7 +99,10 @@ h1{font-size:clamp(3.6rem,8vw,7rem);line-height:.9;text-align:center;color:#6b34
 const start=new Date("2026-09-05T14:22:00-03:00").getTime();
 function updateTimer(){const diff=Math.max(0,Date.now()-start),sec=Math.floor(diff/1000);document.getElementById("days").textContent=Math.floor(sec/86400);document.getElementById("hours").textContent=String(Math.floor(sec%86400/3600)).padStart(2,"0");document.getElementById("minutes").textContent=String(Math.floor(sec%3600/60)).padStart(2,"0");document.getElementById("seconds").textContent=String(sec%60).padStart(2,"0")}
 updateTimer();setInterval(updateTimer,1000);
-document.getElementById("musicButton").addEventListener("click",()=>window.open("https://www.youtube.com/watch?v=Q6il-RnaZuU","_blank","noopener"));
+const music=document.getElementById("music");
+const musicButton=document.getElementById("musicButton");
+musicButton.addEventListener("click",()=>{if(music.paused){music.play();musicButton.textContent="❚❚";}else{music.pause();musicButton.textContent="▶";}});
+music.addEventListener("ended",()=>{musicButton.textContent="▶"});
 function burst(e){const rect=e?.target?.getBoundingClientRect?.(),x=rect?.left?rect.left+rect.width/2:innerWidth/2,y=rect?.top?rect.top+rect.height/2:innerHeight*.7;for(let i=0;i<18;i++){const h=document.createElement("span");h.className="floating";h.textContent=Math.random()>.5?"♥":"♡";h.style.left=(x+(Math.random()-.5)*150)+"px";h.style.top=(y+(Math.random()-.5)*50)+"px";h.style.animationDelay=(Math.random()*.25)+"s";document.body.appendChild(h);setTimeout(()=>h.remove(),3800)}}
 document.addEventListener("click",e=>{if(e.target.closest(".decor")||e.target.closest(".heart"))burst(e)});
 document.addEventListener("touchstart",e=>{if(e.target.closest(".decor")||e.target.closest(".heart"))burst(e.touches[0])},{passive:true});
