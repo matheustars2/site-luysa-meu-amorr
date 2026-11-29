@@ -1,121 +1,106 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#d9c6ef">
-  <title>Nós ♡</title>
-  <style>
-    :root{--ink:#392344;--plum:#70427f;--lav:#eadcf5;--paper:#f5eafa;--shadow:rgba(55,25,68,.2)}
-    *{box-sizing:border-box}
-    body{margin:0;color:var(--ink);font-family:"Comic Sans MS","Segoe Print",cursive;background-color:#e7d5ef;background-image:repeating-linear-gradient(0deg,transparent 0 34px,#decfe7 35px 36px)}
-    .page{max-width:1500px;margin:auto;padding:24px 3vw 38px;position:relative}
-    h1{font-size:clamp(3.6rem,8vw,7rem);line-height:.9;text-align:center;color:#6b3477;font-weight:500;margin:0;text-shadow:2px 3px 0 #f8effb}
-    .subtitle{text-align:center;font-size:clamp(1.2rem,2.5vw,2rem);margin:4px 0 22px;font-style:italic}
-    .top-love{position:absolute;top:50px;left:4%;font-size:clamp(1.2rem,3vw,2.4rem);transform:rotate(-7deg);border-bottom:2px solid var(--plum)}
-    .heart{color:#8b4c9d;text-shadow:1px 2px #f7eafb;user-select:none}
-    .layout{display:grid;grid-template-columns:minmax(230px,1fr) minmax(360px,1.8fr) minmax(250px,1.1fr);gap:24px;align-items:start}
-    .left{padding-top:14px}
-    .polaroid{background:#fff9ff;padding:14px 14px 48px;box-shadow:0 8px 18px var(--shadow);transform:rotate(-6deg);position:relative;margin:18px 12px 26px}
-    .photo-area{height:280px;background:linear-gradient(135deg,#d4c2df,#a88bb8);overflow:hidden}
-    .photo-area img{width:100%;height:100%;object-fit:cover;display:block}
-    .scribble{font-size:clamp(1.4rem,2.5vw,2.3rem);text-align:center;transform:rotate(-5deg);margin:10px 0 4px}
-    .love-flowers{font-size:clamp(.78rem,1.2vw,1rem);text-align:center;transform:rotate(-5deg);margin:0 0 26px}
-    .center{min-width:0}
-    .timer-paper{background:linear-gradient(135deg,#e8d0f0,#dcbde9);padding:24px 14px 26px;text-align:center;clip-path:polygon(2% 3%,5% 1%,9% 3%,14% 1%,20% 3%,26% 1%,33% 3%,40% 1%,48% 3%,55% 1%,62% 3%,69% 1%,76% 3%,83% 1%,90% 3%,97% 1%,99% 12%,97% 30%,99% 47%,97% 65%,99% 84%,96% 97%,84% 99%,72% 97%,60% 99%,48% 97%,36% 99%,24% 97%,12% 99%,3% 96%,1% 82%,3% 68%,1% 50%,3% 35%,1% 18%)}
-    .timer-label{font-size:clamp(1.2rem,2.2vw,2rem);margin:0 0 10px}
-    .digits{display:flex;justify-content:center;gap:clamp(8px,2vw,28px);flex-wrap:wrap;color:#55265f;font-family:Arial,sans-serif;font-size:clamp(2rem,5vw,4.5rem);font-weight:700}
-    .timepart{min-width:65px}.unit{font-size:.72rem;margin-top:-4px;font-family:"Comic Sans MS",cursive;font-weight:400}
-    .music{margin:24px auto 25px;background:#d7b8e6;border:1px solid #bd96d0;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 10px var(--shadow)}
-    .play{border:0;background:#663475;color:white;border-radius:50%;width:44px;height:44px;font-size:1.2rem;cursor:pointer;flex:none}
-    .music-copy{flex:1}.music-copy strong{display:block;font:bold 1rem Arial,sans-serif}.music a{color:#60346d;text-decoration:none;font-size:.9rem}
-    .photos-title{display:flex;align-items:center;gap:12px;font-size:clamp(1.6rem,3vw,2.4rem);justify-content:center;margin:16px 0}
-    .photos-title:before,.photos-title:after{content:"";height:1px;background:#b89bc5;flex:1}
-    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .mini{background:#fffaff;padding:8px 8px 26px;box-shadow:0 5px 12px var(--shadow);transform:rotate(var(--tilt,2deg));min-width:0}
-    .mini:nth-child(even){--tilt:-3deg}
-    .mini-photo{height:130px;background:linear-gradient(145deg,#d8c6e2,#bba3ca);overflow:hidden}
-    .mini-photo img{width:100%;height:100%;object-fit:cover;display:block}
-    .note{background:rgba(250,244,251,.76);padding:24px 20px 26px 38px;box-shadow:0 7px 16px var(--shadow);transform:rotate(2deg);position:relative;border-left:18px dotted #c5a9d2;min-height:450px}
-    .note:before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:repeating-linear-gradient(to bottom,transparent 0 32px,#b99bc8 33px 35px)}
-    .note h2{font-size:1.5rem;font-weight:500;margin:0 0 14px}.letter{min-height:210px;white-space:pre-wrap;font-size:1.05rem;line-height:1.8;background:repeating-linear-gradient(transparent 0 29px,rgba(172,137,190,.4) 30px 31px);margin:0}
-    .signature{text-align:right;color:#82448f;font-size:1.25rem;margin-top:12px}
-    .bottom-note{text-align:center;font-size:clamp(1.2rem,2.2vw,1.8rem);margin:28px 0 0;transform:rotate(-3deg)}
-    .floating{position:fixed;z-index:5;pointer-events:none;animation:floatUp 3.4s ease-out forwards;color:#8b4c9d;text-shadow:0 2px 4px #fff;font-size:25px}
-    @keyframes floatUp{0%{transform:translateY(0) scale(.6) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(-75vh) scale(1.4) rotate(35deg);opacity:0}}
-    .decor{position:fixed;color:#9865a8;opacity:.5;cursor:pointer;z-index:1;user-select:none}.d1{left:1%;bottom:9%;font-size:4rem}.d2{right:2%;top:15%;font-size:3rem}.d3{right:4%;bottom:8%;font-size:4rem}
-    @media(max-width:950px){.layout{grid-template-columns:minmax(190px,.85fr) minmax(320px,1.4fr)}.note{grid-column:1/-1;min-height:0}.top-love{position:static;text-align:center;margin:0 auto 10px;width:max-content;max-width:100%}}
-    @media(max-width:620px){.page{padding:18px 14px 30px}h1{margin-top:4px}.layout{display:flex;flex-direction:column}.center{order:0;width:100%}.left{order:1;width:100%;max-width:400px;margin:auto}.note{order:2;width:100%;margin-top:8px}.gallery{grid-template-columns:repeat(2,1fr)}.mini-photo{height:150px}.digits{gap:8px}.timepart{min-width:54px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d9c6ef">
+<title>Nós ♡</title>
+<style>
+:root{--ink:#392344;--plum:#70427f;--deep:#5b2b69;--lav:#eadcf5;--paper:#f5eafa;--line:#d9c4e6;--accent:#a879c4;--shadow:rgba(55,25,68,.2)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Comic Sans MS","Segoe Print",cursive;background-color:#e7d5ef;background-image:repeating-linear-gradient(0deg,transparent 0 34px,#decfe7 35px 36px)}
+.page{max-width:1500px;margin:auto;padding:24px 3vw 38px;position:relative}
+h1{font-size:clamp(3.6rem,8vw,7rem);line-height:.9;text-align:center;color:#6b3477;font-weight:500;margin:0;text-shadow:2px 3px 0 #f8effb}
+.subtitle{text-align:center;font-size:clamp(1.2rem,2.5vw,2rem);margin:4px 0 22px;font-style:italic}
+.top-love{position:absolute;top:50px;left:4%;font-size:clamp(1.2rem,3vw,2.4rem);transform:rotate(-7deg);border-bottom:2px solid var(--plum)}
+.heart{color:#8b4c9d;text-shadow:1px 2px #f7eafb;user-select:none}
+.layout{display:grid;grid-template-columns:minmax(230px,1fr) minmax(360px,1.8fr) minmax(250px,1.1fr);gap:24px;align-items:start}
+.left{padding-top:14px}
+.polaroid{background:#fff9ff;padding:14px 14px 48px;box-shadow:0 8px 18px var(--shadow);transform:rotate(-6deg);position:relative;margin:18px 12px 26px}
+.photo-area{height:280px;background:linear-gradient(135deg,#d4c2df,#a88bb8);overflow:hidden}
+.photo-area img{width:100%;height:100%;object-fit:cover;display:block}
+.scribble{font-size:clamp(1.4rem,2.5vw,2.3rem);text-align:center;transform:rotate(-5deg);margin:10px 0 4px}
+.love-flowers{font-size:clamp(.78rem,1.2vw,1rem);text-align:center;transform:rotate(-5deg);margin:0 0 26px}
+.center{min-width:0}
+.timer-paper{background:linear-gradient(135deg,#e8d0f0,#dcbde9);padding:24px 14px 26px;text-align:center;clip-path:polygon(2% 3%,5% 1%,9% 3%,14% 1%,20% 3%,26% 1%,33% 3%,40% 1%,48% 3%,55% 1%,62% 3%,69% 1%,76% 3%,83% 1%,90% 3%,97% 1%,99% 12%,97% 30%,99% 47%,97% 65%,99% 84%,96% 97%,84% 99%,72% 97%,60% 99%,48% 97%,36% 99%,24% 97%,12% 99%,3% 96%,1% 82%,3% 68%,1% 50%,3% 35%,1% 18%)}
+.timer-label{font-size:clamp(1.2rem,2.2vw,2rem);margin:0 0 10px}
+.digits{display:flex;justify-content:center;gap:clamp(8px,2vw,28px);flex-wrap:wrap;color:#55265f;font-family:Arial,sans-serif;font-size:clamp(2rem,5vw,4.5rem);font-weight:700}
+.timepart{min-width:65px}.unit{font-size:.72rem;margin-top:-4px;font-family:"Comic Sans MS",cursive;font-weight:400}
+.music{margin:24px auto 25px;background:#d7b8e6;border:1px solid #bd96d0;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 10px var(--shadow)}
+.play{border:0;background:#663475;color:white;border-radius:50%;width:44px;height:44px;font-size:1.2rem;cursor:pointer;flex:none}
+.music-copy{flex:1}.music-copy strong{display:block;font:bold 1rem Arial,sans-serif}.music a{color:#60346d;text-decoration:none;font-size:.9rem}
+.photos-title{display:flex;align-items:center;gap:12px;font-size:clamp(1.6rem,3vw,2.4rem);justify-content:center;margin:16px 0}
+.photos-title:before,.photos-title:after{content:"";height:1px;background:#b89bc5;flex:1}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mini{background:#fffaff;padding:8px 8px 26px;box-shadow:0 5px 12px var(--shadow);transform:rotate(var(--tilt,2deg));min-width:0}
+.mini:nth-child(even){--tilt:-3deg}
+.mini-photo{height:130px;background:linear-gradient(145deg,#d8c6e2,#bba3ca);overflow:hidden}
+.mini-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.note{background:rgba(250,244,251,.76);padding:24px 20px 26px 38px;box-shadow:0 7px 16px var(--shadow);transform:rotate(2deg);position:relative;border-left:18px dotted #c5a9d2;min-height:450px}
+.note:before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:repeating-linear-gradient(to bottom,transparent 0 32px,#b99bc8 33px 35px)}
+.note h2{font-size:1.5rem;font-weight:500;margin:0 0 14px}.note p{font-size:clamp(1rem,1.45vw,1.25rem);line-height:1.5;margin:0 0 15px}
+.letter{min-height:210px;white-space:pre-wrap;font-size:1.05rem;line-height:1.8;background:repeating-linear-gradient(transparent 0 29px,rgba(172,137,190,.4) 30px 31px);margin:0}
+.signature{text-align:right;color:#82448f;font-size:1.25rem;margin-top:12px}
+.bottom-note{text-align:center;font-size:clamp(1.2rem,2.2vw,1.8rem);margin:28px 0 0;transform:rotate(-3deg)}
+.floating{position:fixed;z-index:5;pointer-events:none;animation:floatUp 3.4s ease-out forwards;color:#8b4c9d;text-shadow:0 2px 4px #fff;font-size:25px}
+@keyframes floatUp{0%{transform:translateY(0) scale(.6) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(-75vh) scale(1.4) rotate(35deg);opacity:0}}
+.decor{position:fixed;color:#9865a8;opacity:.5;cursor:pointer;z-index:1;user-select:none}.d1{left:1%;bottom:9%;font-size:4rem}.d2{right:2%;top:15%;font-size:3rem}.d3{right:4%;bottom:8%;font-size:4rem}
+@media(max-width:950px){.layout{grid-template-columns:minmax(190px,.85fr) minmax(320px,1.4fr)}.note{grid-column:1/-1;min-height:0}.letter{min-height:150px}.top-love{position:static;text-align:center;margin:0 auto 10px;width:max-content;max-width:100%}}
+@media(max-width:620px){.page{padding:18px 14px 30px}h1{margin-top:4px}.layout{display:flex;flex-direction:column}.center{order:0;width:100%}.left{order:1;width:100%;max-width:400px;margin:auto}.note{order:2;width:100%;margin-top:8px}.gallery{grid-template-columns:repeat(2,1fr)}.mini-photo{height:150px}.digits{gap:8px}.timepart{min-width:54px}}
+</style>
 </head>
 <body>
-  <div class="decor d1" onclick="burst(event)">♥</div><div class="decor d2" onclick="burst(event)">♡</div><div class="decor d3" onclick="burst(event)">♥</div>
-  <main class="page">
-    <div class="top-love">Eu te amo e amo te amar <span class="heart">♡</span></div>
-    <h1>Nós <span class="heart">♡</span></h1>
-    <div class="subtitle">Eu te amo, meu amor <span class="heart">♡</span></div>
-    <section class="layout">
-      <aside class="left">
-        <div class="polaroid"><div class="photo-area"><img src="./principal.jpeg" alt="Foto principal do casal"></div></div>
-        <div class="scribble">Lírios para o meu delírio <span class="heart">♡</span></div>
-        <div class="love-flowers">e um pouco mais: você ama flores e eu te amo</div>
-      </aside>
-      <section class="center">
-        <div class="timer-paper">
-          <p class="timer-label">Tempo que eu te amo:</p>
-          <div class="digits">
-            <div class="timepart"><div id="days">0</div><div class="unit">Dias</div></div>
-            <div class="timepart"><div id="hours">00</div><div class="unit">Horas</div></div>
-            <div class="timepart"><div id="minutes">00</div><div class="unit">Minutos</div></div>
-            <div class="timepart"><div id="seconds">00</div><div class="unit">Segundos</div></div>
-          </div>
-        </div>
-        <div class="music">
-          <button class="play" id="musicButton" aria-label="Abrir música" type="button">▶</button>
-          <div class="music-copy"><strong>Adrenalina — Luan Santana <span class="heart">♡</span></strong></div>
-          <a href="https://www.youtube.com/watch?v=Q6il-RnaZuU" target="_blank" rel="noopener">Abrir ↗</a>
-        </div>
-        <div class="photos-title">Nossos momentos <span class="heart">♡</span></div>
-        <div class="gallery">
-          <div class="mini"><div class="mini-photo"><img src="./foto-1.jpeg" alt="Foto 1"></div></div>
-          <div class="mini"><div class="mini-photo"><img src="./foto-2.jpeg" alt="Foto 2"></div></div>
-          <div class="mini"><div class="mini-photo"><img src="./foto-3.jpeg" alt="Foto 3"></div></div>
-          <div class="mini"><div class="mini-photo"><img src="./foto-4.jpeg" alt="Foto 4"></div></div>
-          <div class="mini"><div class="mini-photo"><img src="./foto-5.jpeg" alt="Foto 5"></div></div>
-          <div class="mini"><div class="mini-photo"><img src="./foto6.jpeg" alt="Foto 6"></div></div>
-        </div>
-      </section>
-      <aside class="note">
-        <h2>Minha garotinha <span class="heart">♡</span></h2>
-        <div class="letter">Fiz esse site com muito carinho e com alguns momentos nossos, meu amor. Tentei transformar um pouquinho do meu amor por você em algo que podemos guardar pra sempre. Queria fazer algo diferente. Talvez eu não seja o melhor programador KKKKKKKKKK, mas pode ter certeza de que tentei. Te amo muito, minha bebezinha linda, você é o amor da minha vida.</div>
-        <div class="signature">Com amor, seu namorado <span class="heart">♡</span></div>
-      </aside>
-    </section>
-    <div class="bottom-note">Com você todos os momentos são especiais, meu amorzinho <span class="heart">♡</span></div>
-  </main>
-  <script>
-    const start = new Date("2026-09-05T14:22:00-03:00").getTime();
-    function updateTimer(){
-      const diff=Math.max(0,Date.now()-start),sec=Math.floor(diff/1000);
-      document.getElementById("days").textContent=Math.floor(sec/86400);
-      document.getElementById("hours").textContent=String(Math.floor(sec%86400/3600)).padStart(2,"0");
-      document.getElementById("minutes").textContent=String(Math.floor(sec%3600/60)).padStart(2,"0");
-      document.getElementById("seconds").textContent=String(sec%60).padStart(2,"0");
-    }
-    updateTimer();setInterval(updateTimer,1000);
-    document.getElementById("musicButton").addEventListener("click",()=>window.open("https://www.youtube.com/watch?v=Q6il-RnaZuU","_blank","noopener"));
-    function burst(e){
-      const rect=e?.target?.getBoundingClientRect?.();
-      const x=rect?.left?rect.left+rect.width/2:innerWidth/2;
-      const y=rect?.top?rect.top+rect.height/2:innerHeight*.7;
-      for(let i=0;i<18;i++){
-        const h=document.createElement("span");h.className="floating";h.textContent=Math.random()>.5?"♥":"♡";
-        h.style.left=(x+(Math.random()-.5)*150)+"px";h.style.top=(y+(Math.random()-.5)*50)+"px";
-        h.style.animationDelay=(Math.random()*.25)+"s";document.body.appendChild(h);setTimeout(()=>h.remove(),3800);
-      }
-    }
-    document.addEventListener("click",e=>{if(e.target.closest(".decor")||e.target.closest(".heart"))burst(e)});
-    document.addEventListener("touchstart",e=>{if(e.target.closest(".decor")||e.target.closest(".heart"))burst(e.touches[0])},{passive:true});
-  </script>
+<div class="decor d1" onclick="burst(event)">♥</div><div class="decor d2" onclick="burst(event)">♡</div><div class="decor d3" onclick="burst(event)">♥</div>
+<main class="page">
+<div class="top-love">Eu te amo e amo te amar <span class="heart">♡</span></div>
+<h1>Nós <span class="heart">♡</span></h1>
+<div class="subtitle">Eu te amo, meu amor <span class="heart">♡</span></div>
+<section class="layout">
+<aside class="left">
+<div class="polaroid"><div class="photo-area"><img src="./principal.jpeg" alt="Foto principal do casal"></div></div>
+<div class="scribble">Lírios para o meu delírio <span class="heart">♡</span></div>
+<div class="love-flowers">Você ama flores e eu te amo</div>
+</aside>
+<section class="center">
+<div class="timer-paper">
+<p class="timer-label">Tempo que eu te amo:</p>
+<div class="digits">
+<div class="timepart"><div id="days">0</div><div class="unit">Dias</div></div>
+<div class="timepart"><div id="hours">00</div><div class="unit">Horas</div></div>
+<div class="timepart"><div id="minutes">00</div><div class="unit">Minutos</div></div>
+<div class="timepart"><div id="seconds">00</div><div class="unit">Segundos</div></div>
+</div>
+</div>
+<div class="music">
+<button class="play" id="musicButton" aria-label="Abrir música" type="button">▶</button>
+<div class="music-copy"><strong>Adrenalina — Luan Santana <span class="heart">♡</span></strong></div>
+<a href="https://www.youtube.com/watch?v=Q6il-RnaZuU" target="_blank" rel="noopener">Abrir ↗</a>
+</div>
+<div class="photos-title">Nossos momentos <span class="heart">♡</span></div>
+<div class="gallery">
+<div class="mini"><div class="mini-photo"><img src="./foto-1.jpeg" alt="Foto 1"></div></div>
+<div class="mini"><div class="mini-photo"><img src="./foto-2.jpeg" alt="Foto 2"></div></div>
+<div class="mini"><div class="mini-photo"><img src="./foto-3.jpeg" alt="Foto 3"></div></div>
+<div class="mini"><div class="mini-photo"><img src="./foto-4.jpeg" alt="Foto 4"></div></div>
+<div class="mini"><div class="mini-photo"><img src="./foto-5.jpeg" alt="Foto 5"></div></div>
+<div class="mini"><div class="mini-photo"><img src="./foto6.jpeg" alt="Foto 6"></div></div>
+</div>
+</section>
+<aside class="note">
+<h2>Minha garotinha <span class="heart">♡</span></h2>
+<div class="letter">Fiz esse site com muito carinho e com alguns momentos nossos, meu amor. Tentei transformar um pouquinho do meu amor por você em algo que podemos guardar pra sempre. Queria fazer algo diferente. Talvez eu não seja o melhor programador KKKKKKKKKK, mas pode ter certeza de que tentei. Te amo muito, minha bebezinha linda, você é o amor da minha vida.</div>
+</aside>
+</section>
+<div class="bottom-note">Com você todos os momentos são especiais, meu amorzinho <span class="heart">♡</span></div>
+</main>
+<script>
+const start=new Date("2026-09-05T14:22:00-03:00").getTime();
+function updateTimer(){const diff=Math.max(0,Date.now()-start),sec=Math.floor(diff/1000);document.getElementById("days").textContent=Math.floor(sec/86400);document.getElementById("hours").textContent=String(Math.floor(sec%86400/3600)).padStart(2,"0");document.getElementById("minutes").textContent=String(Math.floor(sec%3600/60)).padStart(2,"0");document.getElementById("seconds").textContent=String(sec%60).padStart(2,"0")}
+updateTimer();setInterval(updateTimer,1000);
+document.getElementById("musicButton").addEventListener("click",()=>window.open("https://www.youtube.com/watch?v=Q6il-RnaZuU","_blank","noopener"));
+function burst(e){const rect=e?.target?.getBoundingClientRect?.(),x=rect?.left?rect.left+rect.width/2:innerWidth/2,y=rect?.top?rect.top+rect.height/2:innerHeight*.7;for(let i=0;i<18;i++){const h=document.createElement("span");h.className="floating";h.textContent=Math.random()>.5?"♥":"♡";h.style.left=(x+(Math.random()-.5)*150)+"px";h.style.top=(y+(Math.random()-.5)*50)+"px";h.style.animationDelay=(Math.random()*.25)+"s";document.body.appendChild(h);setTimeout(()=>h.remove(),3800)}}
+document.addEventListener("click",e=>{if(e.target.closest(".decor")||e.target.closest(".heart"))burst(e)});
+document.addEventListener("touchstart",e=>{if(e.target.closest(".decor")||e.target.closest(".heart"))burst(e.touches[0])},{passive:true});
+</script>
 </body>
 </html>
